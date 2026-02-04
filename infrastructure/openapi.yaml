@@ -1,0 +1,50 @@
+openapi: 3.0.1
+info:
+  title: POC API Gateway OpenAPI
+  description: API Gateway demonstration using OpenAPI Specification
+  version: 1.0.0
+paths:
+  /users:
+    get:
+      summary: List users
+      x-amazon-apigateway-integration:
+        type: mock
+        requestTemplates:
+          application/json: '{"statusCode": 200}'
+        responses:
+          default:
+            statusCode: 200
+            responseTemplates:
+              application/json: '{"message": "GET /users - Request received successfully", "users": ["user1", "user2"]}'
+      responses:
+        '200':
+          description: Success
+  /products:
+    get:
+      summary: List products
+      x-amazon-apigateway-integration:
+        type: mock
+        requestTemplates:
+          application/json: '{"statusCode": 200}'
+        responses:
+          default:
+            statusCode: 200
+            responseTemplates:
+              application/json: '{"message": "GET /products - Request received successfully", "products": ["product1", "product2"]}'
+      responses:
+        '200':
+          description: Success
+    post:
+      summary: Create product
+      x-amazon-apigateway-integration:
+        type: mock
+        requestTemplates:
+          application/json: '{"statusCode": 201}'
+        responses:
+          default:
+            statusCode: 201
+            responseTemplates:
+              application/json: '{"message": "POST /products - Request received successfully", "id": "123", "created": true}'
+      responses:
+        '201':
+          description: Created
